@@ -1,0 +1,413 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  /* Background layers */
+  --bg-primary:    #080c14;
+  --bg-secondary:  #0d1421;
+  --bg-card:       #111827;
+  --bg-card-hover: #162033;
+  --bg-glass:      rgba(17, 24, 39, 0.7);
+
+  /* Accent gradient */
+  --accent-from:   #6366f1;
+  --accent-to:     #8b5cf6;
+  --accent-solid:  #6366f1;
+  --accent-glow:   rgba(99, 102, 241, 0.25);
+
+  /* Tier colors */
+  --tier-platinum: #67e8f9;
+  --tier-gold:     #fbbf24;
+  --tier-silver:   #94a3b8;
+  --tier-bronze:   #fb923c;
+  --tier-atrisk:   #f87171;
+
+  /* Tier backgrounds (dim) */
+  --tier-platinum-bg: rgba(103, 232, 249, 0.10);
+  --tier-gold-bg:     rgba(251, 191, 36, 0.10);
+  --tier-silver-bg:   rgba(148, 163, 184, 0.10);
+  --tier-bronze-bg:   rgba(251, 146, 60, 0.10);
+  --tier-atrisk-bg:   rgba(248, 113, 113, 0.10);
+
+  /* Text */
+  --text-primary:   #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted:     #475569;
+
+  /* Borders */
+  --border:         rgba(255, 255, 255, 0.06);
+  --border-accent:  rgba(99, 102, 241, 0.35);
+
+  /* Scores */
+  --score-high:   #34d399;
+  --score-mid:    #fbbf24;
+  --score-low:    #f87171;
+
+  /* Chat bubbles */
+  --chat-user:   linear-gradient(135deg, #6366f1, #8b5cf6);
+  --chat-agent:  #131e31;
+
+  /* Sizing */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  /* Transitions */
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Theme transition */
+  --theme-transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+}
+
+/* ============================================================
+   LIGHT MODE TOKENS
+   ============================================================ */
+body.light {
+  /* Background layers */
+  --bg-primary:    #f0f4ff;
+  --bg-secondary:  #e8edf8;
+  --bg-card:       #ffffff;
+  --bg-card-hover: #f5f7ff;
+  --bg-glass:      rgba(255, 255, 255, 0.80);
+
+  /* Tier backgrounds — slightly more opaque in light */
+  --tier-platinum-bg: rgba(6, 182, 212, 0.10);
+  --tier-gold-bg:     rgba(217, 119, 6, 0.10);
+  --tier-silver-bg:   rgba(100, 116, 139, 0.10);
+  --tier-bronze-bg:   rgba(234, 88, 12, 0.10);
+  --tier-atrisk-bg:   rgba(220, 38, 38, 0.08);
+
+  /* Tier text — slightly deeper for contrast on white */
+  --tier-platinum: #0891b2;
+  --tier-gold:     #d97706;
+  --tier-silver:   #64748b;
+  --tier-bronze:   #ea580c;
+  --tier-atrisk:   #dc2626;
+
+  /* Accent stays the same — indigo works on both */
+  --accent-glow:   rgba(99, 102, 241, 0.15);
+
+  /* Text */
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --text-muted:     #94a3b8;
+
+  /* Borders */
+  --border:         rgba(0, 0, 0, 0.08);
+  --border-accent:  rgba(99, 102, 241, 0.30);
+
+  /* Scores */
+  --score-high:   #059669;
+  --score-mid:    #d97706;
+  --score-low:    #dc2626;
+
+  /* Chat */
+  --chat-agent:   #f1f5f9;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: var(--theme-transition);
+}
+
+/* Subtle animated gradient mesh in background */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(6, 182, 212, 0.03) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Light mode mesh is softer */
+body.light::before {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(6, 182, 212, 0.02) 0%, transparent 60%);
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track  { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb  { background: rgba(99,102,241,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-solid); }
+
+body.light ::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.25); }
+
+/* ============================================================
+   GLASSMORPHISM CARD
+   ============================================================ */
+.glass-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: var(--transition-slow);
+}
+
+.glass-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: 0 0 30px var(--accent-glow);
+}
+
+/* ============================================================
+   GRADIENT TEXT
+   ============================================================ */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   TIER BADGE
+   ============================================================ */
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tier-badge--platinum { color: var(--tier-platinum); background: var(--tier-platinum-bg); border: 1px solid rgba(103,232,249,0.2); }
+.tier-badge--gold     { color: var(--tier-gold);     background: var(--tier-gold-bg);     border: 1px solid rgba(251,191,36,0.2);  }
+.tier-badge--silver   { color: var(--tier-silver);   background: var(--tier-silver-bg);   border: 1px solid rgba(148,163,184,0.2);}
+.tier-badge--bronze   { color: var(--tier-bronze);   background: var(--tier-bronze-bg);   border: 1px solid rgba(251,146,60,0.2); }
+.tier-badge--at-risk  { color: var(--tier-atrisk);   background: var(--tier-atrisk-bg);   border: 1px solid rgba(248,113,113,0.2);}
+
+/* ============================================================
+   SCORE BAR
+   ============================================================ */
+.score-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.score-bar-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(0,0,0,0.07);
+  border-radius: 999px;
+  overflow: hidden;
+}
+body.light .score-bar-track {
+  background: rgba(99,102,241,0.10);
+}
+.score-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.score-bar-value {
+  font-size: 0.8rem;
+  font-weight: 600;
+  min-width: 32px;
+  text-align: right;
+  color: var(--text-secondary);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px var(--accent-glow);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-ghost:hover {
+  background: rgba(99,102,241,0.06);
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   LOW CONFIDENCE BADGE
+   ============================================================ */
+.low-confidence-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background: rgba(251,191,36,0.10);
+  border: 1px solid rgba(251,191,36,0.25);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #fbbf24;
+  letter-spacing: 0.03em;
+}
+
+/* ============================================================
+   RISK FLAG CHIP
+   ============================================================ */
+.risk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  background: rgba(248, 113, 113, 0.10);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--tier-atrisk);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50%       { box-shadow: 0 0 0 8px transparent; }
+}
+
+@keyframes typing-dot {
+  0%, 80%, 100% { transform: translateY(0);    opacity: 0.4; }
+  40%            { transform: translateY(-4px); opacity: 1;   }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.animate-fade-in-up  { animation: fadeInUp 0.4s ease both; }
+.animate-fade-in     { animation: fadeIn 0.3s ease both; }
+
+/* ============================================================
+   LOADING SHIMMER
+   ============================================================ */
+.shimmer {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.03) 25%,
+    rgba(255,255,255,0.07) 50%,
+    rgba(255,255,255,0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+body.light .shimmer {
+  background: linear-gradient(90deg,
+    rgba(99,102,241,0.04) 25%,
+    rgba(99,102,241,0.09) 50%,
+    rgba(99,102,241,0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ============================================================
+   TOOLTIP
+   ============================================================ */
+[data-tooltip] {
+  position: relative;
+  cursor: help;
+}
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  border: 1px solid var(--border);
+  z-index: 100;
+}
+[data-tooltip]:hover::after { opacity: 1; }
